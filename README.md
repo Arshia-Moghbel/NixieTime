@@ -39,7 +39,7 @@ A beautiful Nixie tube-inspired clock built with HTML, CSS, and JavaScript.
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/NixieTime.git
+git clone https://github.com/Arshia-Moghbel/NixieTime.git
 ```
 
 Open:
