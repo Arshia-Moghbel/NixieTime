@@ -70,6 +70,13 @@ powerButton.addEventListener('click', () => {
     setPower(clock.classList.contains('off'), { playClick: true, announce: true });
 });
 
+powerButton.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        powerButton.click();
+    }
+});
+
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
         updateTimeAndDate();
