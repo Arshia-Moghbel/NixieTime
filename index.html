@@ -3,26 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NixieTime</title>
+    <meta name="description" content="A Nixie tube-inspired desktop clock built with HTML, CSS, and JavaScript.">
+    <meta name="theme-color" content="#040909">
+    <title>NixieTime — Nixie Tube Clock</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <audio id="sound-on" src="click-on.m4a" preload="auto"></audio>
+    <audio id="sound-off" src="click-off.m4a" preload="auto"></audio>
 
-    <!-- صداهای روشن و خاموش -->
-    <audio id="sound-on" src="click-on.mp3" preload="auto"></audio>
-    <audio id="sound-off" src="click-off.mp3" preload="auto"></audio>
-
-    <!-- نویز پس زمینه -->
-    <svg id="noise-svg">
+    <svg id="noise-svg" aria-hidden="true">
         <filter id='noiseFilter'>
             <feTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch' />
         </filter>
         <rect id="noise-rect" filter='url(#noiseFilter)' />
     </svg>
 
-    <!-- ساعت -->
-    <div class="clock off">
+    <main class="clock off" aria-label="NixieTime clock">
         <div class="shadow"></div>
         <div class="base-container"><div class="base"><div></div></div></div>
         <div class="small-outer-pipe"><div class="small-inner-pipe"></div></div>
@@ -36,7 +34,7 @@
             <div class="bottom-left"></div><div class="bottom-right"></div>
         </div>
 
-        <div class="display">
+        <div class="display" aria-hidden="true">
             <div class="row"><div class="col"><div>8</div><div id="char01">0</div><div id="char02">0</div></div>
             <div class="col"><div>8</div><div id="char11">0</div><div id="char12">0</div></div></div>
             <div class="row"><div class="col"><div>8</div><div id="char21">0</div><div id="char22">0</div></div>
@@ -62,9 +60,11 @@
         </div>
         <div class="power-cord"><div></div><div></div></div>
 
-        <!-- دکمه با جاوااسکریپت -->
-        <div class="button"></div>
-    </div>
+        <button class="button" type="button" aria-pressed="false" aria-label="Turn on the clock" title="Turn on the clock"></button>
+    </main>
+
+    <p id="clock-status" class="visually-hidden" aria-live="polite"></p>
+    <noscript>This clock needs JavaScript to display the current time.</noscript>
 
     <script src="js.js"></script>
 </body>

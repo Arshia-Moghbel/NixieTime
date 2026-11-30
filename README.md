@@ -1,95 +1,51 @@
-<p align="center">
+# NixieTime
 
-![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![MIT License](https://img.shields.io/badge/License-MIT-success)
+A lightweight, Nixie tube-inspired clock built with HTML, CSS, and vanilla JavaScript. It runs entirely in the browser and shows the local time and date.
 
-</p>
+![NixieTime clock preview](preview.jpg)
 
-# 🕰️ NixieTime
+## Features
 
-A beautiful Nixie tube-inspired clock built with HTML, CSS, and JavaScript.
+- 12-hour clock with AM/PM, month, day, and two-digit year
+- Nixie-style glow, tube, and ambient-noise effects
+- Power control with keyboard support, visible focus state, and optional click sounds
+- Responsive layout and reduced-motion support
+- No build step or JavaScript packages
 
-## ✨ Features
+## Run locally
 
-- 🕒 Live digital clock
-- 📅 Current date display
-- 🔥 Realistic Nixie tube design
-- 💡 Glow effects
-- 🎵 Power on/off sound effects
-- ⚡ Smooth animations
-- 📱 Responsive layout
-- 🎨 Pure HTML, CSS and JavaScript
-
----
-
-## 📸 Preview
-
-# 🕰️ NixieTime
-
-<p align="center">
-  <img src="preview.jpg" width="500">
-</p>
-
----
-
-## 🚀 Getting Started
-
-Clone the repository:
+Clone the repository and open `index.html` in a modern browser:
 
 ```bash
 git clone https://github.com/Arshia-Moghbel/NixieTime.git
+cd NixieTime
+open index.html
 ```
 
-Open:
+The browser must allow JavaScript for the clock to update. Sound playback may be blocked until the first interaction, depending on the browser's autoplay policy. The visual uses a font stylesheet hosted by cdnfonts.com; a sans-serif fallback is used if it is unavailable.
 
-```
-index.html
-```
+## Controls
 
-That's it!
+Select the illuminated power button beneath the tube to turn the clock on or off. The control can also be reached with <kbd>Tab</kbd> and activated with <kbd>Enter</kbd> or <kbd>Space</kbd>.
 
----
+## Project structure
 
-## 📁 Project Structure
-
-```
+```text
 NixieTime/
-│
-├── index.html
-├── style.css
-├── js.js
-├── favicon.ico
-├── click-on.mp3
-├── click-off.mp3
-└── preview.png
+├── index.html       # Page structure and accessible controls
+├── style.css        # Nixie tube illustration and responsive styles
+├── js.js            # Clock rendering, power control, and audio handling
+├── click-on.m4a     # Power-on sound
+├── click-off.m4a    # Power-off sound
+├── favicon.png
+├── preview.jpg
+└── LICENSE
 ```
 
----
+## Browser support
 
-## 🛠 Built With
+The project targets current evergreen desktop and mobile browsers. It uses standard CSS, SVG filters, and the AAC/M4A audio files included in this repository.
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
+## License
 
----
-
-## 🌟 Highlights
-
-- Realistic vintage-inspired Nixie tube UI
-- Animated glow effects
-- Interactive power button
-- Ambient sound effects
-- Lightweight with no external libraries
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-Made with ❤️ by Arshia Moghbel
+Distributed under the [MIT License](LICENSE).

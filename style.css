@@ -1014,6 +1014,27 @@ body {
     /* -------- */
     ;
     filter: blur(1px);
+    border: 0;
+    padding: 0;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.button:focus-visible {
+    outline: 0.3em solid #ffffff;
+    outline-offset: 0.5em;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .power-cord {
@@ -1360,35 +1381,12 @@ body {
     filter: blur(0.7px);
     animation: 5s flicker linear infinite;
 }
-/* برای موبایل (حداکثر عرض 600px) */
-@media only screen and (max-width: 600px) {
-  body {
-    font-size: 16px;
-  }
-  .container {
-    padding: 10px;
-    flex-direction: column; /* اگر flex داری، ستون می‌کنه */
-  }
-  .header, .footer {
-    text-align: center;
-  }
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-}
-
-/* برای تبلت (حداکثر عرض 900px) */
-@media only screen and (max-width: 900px) {
-  body {
-    font-size: 18px;
-  }
-  .container {
-    padding: 15px;
-    flex-direction: column;
-  }
-  img {
-    max-width: 100%;
-    height: auto;
-  }
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }

@@ -1,61 +1,82 @@
-// گرفتن المنت‌های ساعت و دکمه
-const clock = document.querySelector('.clock');
-const button = document.querySelector('.button');
+'use strict';
 
-// بارگذاری صداها
+const clock = document.querySelector('.clock');
+const powerButton = document.querySelector('.button');
+const status = document.getElementById('clock-status');
 const soundOn = document.getElementById('sound-on');
 const soundOff = document.getElementById('sound-off');
+const characters = Array.from({ length: 12 }, (_, index) => [
+    document.getElementById(`char${index}1`),
+    document.getElementById(`char${index}2`),
+]);
 
-// کنترل دکمه روشن/خاموش همراه صدا
-button.addEventListener('click', () => {
-    const isOff = clock.classList.toggle('off');
-    if (isOff) {
-        soundOff.currentTime = 0;
-        soundOff.play();
-    } else {
-        soundOn.currentTime = 0;
-        soundOn.play();
-    }
-});
+let updateTimer;
 
-// تابع به‌روزرسانی زمان و تاریخ
-function updateTimeAndDate() {
-    const now = new Date();
-    let hours = now.getHours();
-    const minutes = now.getMinutes().toString().padStart(2, '0');
-    let amPm = hours >= 12 ? 'PM' : 'AM';
+function playSound(sound) {
+    sound.currentTime = 0;
+    // Browsers may block audio or a device may not support the codec. The clock
+    // must remain functional in either case.
+    sound.play().catch(() => {});
+}
 
-    if (hours > 12) {
-        hours -= 12;
-    } else if (hours === 0) {
-        hours = 12;
+function setPower(isOn, { playClick = false, announce = false } = {}) {
+    clock.classList.toggle('off', !isOn);
+    powerButton.setAttribute('aria-pressed', String(isOn));
+    powerButton.setAttribute('aria-label', isOn ? 'Turn off the clock' : 'Turn on the clock');
+    powerButton.title = isOn ? 'Turn off the clock' : 'Turn on the clock';
+    if (announce) {
+        status.textContent = `Clock turned ${isOn ? 'on' : 'off'}.`;
     }
 
-    let timeStr = hours.toString().padStart(2, '0') + minutes;
-    if (timeStr.startsWith('0')) {
-        timeStr = ' ' + timeStr.slice(1); // حذف صفر اول
-    }
-
-    let month = (now.getMonth() + 1).toString().padStart(2, '0');
-    let day = now.getDate().toString().padStart(2, '0');
-    const year = now.getFullYear().toString().slice(-2);
-
-    if (month.startsWith('0')) {
-        month = ' ' + month.slice(1); // حذف صفر اول
-    }
-    if (day.startsWith('0')) {
-        day = ' ' + day.slice(1); // حذف صفر اول
-    }
-
-    const displayStr = timeStr + amPm + month + day + year;
-
-    // گذاشتن کاراکترها در نمایشگر
-    for (let i = 0; i < 12; i++) {
-        document.getElementById('char' + i + '1').textContent = displayStr[i];
-        document.getElementById('char' + i + '2').textContent = displayStr[i];
+    if (playClick) {
+        playSound(isOn ? soundOn : soundOff);
     }
 }
 
-// اجرای اولیه و به‌روزرسانی هر ۶۰ ثانیه
+function formatDisplay(date) {
+    const hours24 = date.getHours();
+    const meridiem = hours24 >= 12 ? 'PM' : 'AM';
+    const hours12 = hours24 % 12 || 12;
+    const time = `${String(hours12).padStart(2, '0')}${String(date.getMinutes()).padStart(2, '0')}`;
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = String(date.getFullYear()).slice(-2);
+
+    return `${time.replace(/^0/, ' ')}${meridiem}${month.replace(/^0/, ' ')}${day.replace(/^0/, ' ')}${year}`;
+}
+
+function updateTimeAndDate() {
+    const now = new Date();
+    const display = formatDisplay(now);
+
+    characters.forEach(([foreground, glow], index) => {
+        foreground.textContent = display[index];
+        glow.textContent = display[index];
+    });
+
+    clock.setAttribute('aria-label', `NixieTime clock: ${now.toLocaleString()}`);
+}
+
+function scheduleNextUpdate() {
+    window.clearTimeout(updateTimer);
+    const millisecondsUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    updateTimer = window.setTimeout(() => {
+        updateTimeAndDate();
+        scheduleNextUpdate();
+    }, millisecondsUntilNextMinute);
+}
+
+powerButton.addEventListener('click', () => {
+    setPower(clock.classList.contains('off'), { playClick: true, announce: true });
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        updateTimeAndDate();
+        scheduleNextUpdate();
+    }
+});
+
+setPower(false);
 updateTimeAndDate();
-setInterval(updateTimeAndDate, 60000);
+scheduleNextUpdate();
